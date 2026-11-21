@@ -1,0 +1,25 @@
+package com.codifyai.distributed.workspace_service.controller;
+
+import com.codifyai.distributed.workspace_service.service.ProjectFileService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/api/projects/{projectId}/files")
+public class FileController {
+
+    private final ProjectFileService projectFileService;
+
+    @GetMapping
+    public ResponseEntity<?> getFileTree(@PathVariable Long projectId) {
+        return ResponseEntity.ok(projectFileService.getFileTree(projectId));
+    }
+
+    @GetMapping("/content")
+    public ResponseEntity<?> getFile(@PathVariable Long projectId,@RequestParam String path) {
+        return ResponseEntity.ok(projectFileService.getFileContent(projectId, path));
+    }
+
+}

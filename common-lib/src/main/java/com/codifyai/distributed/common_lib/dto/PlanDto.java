@@ -1,9 +1,8 @@
-package com.codifyai.distributed.account_service.dto.subscription;
+package com.codifyai.distributed.common_lib.dto;
 
-public record PlanResponse(
+public record PlanDto(
         Long id,
         String name,
-        String stripePriceId,
         Integer maxProjects,
         Integer maxTokensPerDay,
         Boolean unlimitedAi,

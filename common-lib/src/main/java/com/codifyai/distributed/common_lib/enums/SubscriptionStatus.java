@@ -1,5 +1,5 @@
 package com.codifyai.distributed.common_lib.enums;
 
 public enum SubscriptionStatus {
-    ACTIVE,TRAILING,CANCELED,PAST_DUE,INCOMPLETE
+    ACTIVE,TRIALING,CANCELED,PAST_DUE,INCOMPLETE
 }
