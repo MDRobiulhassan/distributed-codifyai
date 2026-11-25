@@ -1,5 +1,6 @@
 package com.codifyai.distributed.workspace_service.mapper;
 
+import com.codifyai.distributed.common_lib.enums.ProjectRole;
 import com.codifyai.distributed.workspace_service.dto.project.ProjectResponse;
 import com.codifyai.distributed.workspace_service.dto.project.ProjectSummaryResponse;
 import com.codifyai.distributed.workspace_service.entity.Project;

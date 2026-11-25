@@ -8,7 +8,7 @@ import java.time.Instant;
 import java.util.List;
 
 public interface SubscriptionService {
-    List<PlanResponse> getAllActivePlans();
+//    List<PlanResponse> getAllActivePlans();
 
     SubscriptionResponse getMySubscription();
 

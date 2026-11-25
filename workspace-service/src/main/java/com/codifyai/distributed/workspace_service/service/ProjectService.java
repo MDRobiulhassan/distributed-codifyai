@@ -1,6 +1,7 @@
 package com.codifyai.distributed.workspace_service.service;
 
 
+import com.codifyai.distributed.common_lib.enums.ProjectPermission;
 import com.codifyai.distributed.workspace_service.dto.project.ProjectRequest;
 import com.codifyai.distributed.workspace_service.dto.project.ProjectResponse;
 import com.codifyai.distributed.workspace_service.dto.project.ProjectSummaryResponse;
@@ -17,4 +18,6 @@ public interface ProjectService {
     ProjectResponse updateProject(ProjectRequest request, Long id);
 
     void softDelete(Long id);
+
+    boolean hasPermission(Long projectId, ProjectPermission permission);
 }

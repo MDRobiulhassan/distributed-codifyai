@@ -4,11 +4,16 @@ import com.codifyai.distributed.account_service.dto.auth.SignupRequest;
 import com.codifyai.distributed.account_service.dto.auth.UserProfileResponse;
 import com.codifyai.distributed.account_service.entity.User;
 import com.codifyai.distributed.common_lib.dto.UserDto;
+import com.codifyai.distributed.common_lib.security.JwtUserPrinciple;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface UserMapper {
     User toEntity(SignupRequest signupRequest);
-    UserProfileResponse toUserProfileResponse(User user);
+
+    @Mapping(source = "userId", target = "id")
+    UserProfileResponse toUserProfileResponse(JwtUserPrinciple user);
+
     UserDto toUserDto(User user);
 }

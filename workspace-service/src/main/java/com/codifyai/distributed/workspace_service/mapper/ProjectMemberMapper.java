@@ -7,13 +7,6 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface ProjectMemberMapper {
-
-    @Mapping(target = "id", source = "id")
-    @Mapping(target = "projectRole", constant = "OWNER")
-    MemberResponse toMemberResponseFromOwner(User owner);
-
-    @Mapping(target = "id", source = "user.id")
-    @Mapping(target = "username", source = "user.username")
-    @Mapping(target = "name", source = "user.name")
+    @Mapping(target = "userId", source = "id.userId")
     MemberResponse toProjectMemberResponseFromMember(ProjectMember projectMember);
 }

@@ -1,6 +1,6 @@
 package com.codifyai.distributed.workspace_service.mapper;
 
-import com.codifyai.distributed.workspace_service.dto.project.FileNode;
+import com.codifyai.distributed.common_lib.dto.FileNode;
 import com.codifyai.distributed.workspace_service.entity.ProjectFile;
 import org.mapstruct.Mapper;
 

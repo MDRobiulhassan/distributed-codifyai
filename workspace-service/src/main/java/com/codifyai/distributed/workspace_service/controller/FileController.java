@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/projects/{projectId}/files")
+@RequestMapping("/projects/{projectId}/files")
 public class FileController {
 
     private final ProjectFileService projectFileService;
@@ -18,7 +18,7 @@ public class FileController {
     }
 
     @GetMapping("/content")
-    public ResponseEntity<?> getFile(@PathVariable Long projectId,@RequestParam String path) {
+    public ResponseEntity<?> getFile(@PathVariable Long projectId, @RequestParam String path) {
         return ResponseEntity.ok(projectFileService.getFileContent(projectId, path));
     }
 

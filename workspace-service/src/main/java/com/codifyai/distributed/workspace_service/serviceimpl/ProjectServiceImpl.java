@@ -1,6 +1,7 @@
 package com.codifyai.distributed.workspace_service.serviceimpl;
 
 import com.codifyai.distributed.common_lib.dto.PlanDto;
+import com.codifyai.distributed.common_lib.enums.ProjectPermission;
 import com.codifyai.distributed.common_lib.enums.ProjectRole;
 import com.codifyai.distributed.common_lib.error.BadRequestException;
 import com.codifyai.distributed.common_lib.error.ResourceNotFoundException;
@@ -15,6 +16,7 @@ import com.codifyai.distributed.workspace_service.entity.ProjectMemberId;
 import com.codifyai.distributed.workspace_service.mapper.ProjectMapper;
 import com.codifyai.distributed.workspace_service.repository.ProjectMemberRepository;
 import com.codifyai.distributed.workspace_service.repository.ProjectRepository;
+import com.codifyai.distributed.workspace_service.security.SecurityExpressions;
 import com.codifyai.distributed.workspace_service.service.ProjectService;
 import com.codifyai.distributed.workspace_service.service.ProjectTemplateService;
 import jakarta.transaction.Transactional;
@@ -39,6 +41,7 @@ public class ProjectServiceImpl implements ProjectService {
     AuthUtil authUtil;
     ProjectTemplateService projectTemplateService;
     AccountClient accountClient;
+    SecurityExpressions securityExpressions;
 
 
     @Override
@@ -111,6 +114,11 @@ public class ProjectServiceImpl implements ProjectService {
 
         project.setDeletedAt(Instant.now());
         projectRepository.save(project);
+    }
+
+    @Override
+    public boolean hasPermission(Long projectId, ProjectPermission permission) {
+        return securityExpressions.hasPermission(projectId, permission);
     }
 
     public Project getAllAccessibleProjectByUser(Long userId, Long projectId) {

@@ -1,6 +1,7 @@
 package com.codifyai.distributed.common_lib.security;
 
 import feign.RequestInterceptor;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.core.Authentication;
@@ -18,7 +19,7 @@ public class SharedSecurityAutoConfiguration {
     @Bean
     public JwtAuthFilter jwtAuthFilter(
             AuthUtil authUtil,
-            HandlerExceptionResolver handlerExceptionResolver
+            @Qualifier("handlerExceptionResolver") HandlerExceptionResolver handlerExceptionResolver
     ) {
         return new JwtAuthFilter(authUtil, handlerExceptionResolver);
     }
@@ -28,7 +29,7 @@ public class SharedSecurityAutoConfiguration {
         return requestTemplate -> {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
-            if(authentication != null && authentication.getCredentials() instanceof  String token) {
+            if (authentication != null && authentication.getCredentials() instanceof String token) {
                 requestTemplate.header("Authorization", "Bearer " + token);
             }
         };

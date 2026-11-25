@@ -34,10 +34,10 @@ public class SubscriptionServiceImpl implements SubscriptionService {
     private final PlanRepository planRepository;
     private final Integer FREE_TIER_PROJECT_ALLOWED = 5;
 
-    @Override
-    public List<PlanResponse> getAllActivePlans() {
-        return List.of();
-    }
+//    @Override
+//    public List<PlanResponse> getAllActivePlans() {
+//        return List.of();
+//    }
 
     @Override
     public SubscriptionResponse getMySubscription() {

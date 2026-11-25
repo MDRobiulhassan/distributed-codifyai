@@ -29,7 +29,7 @@ public class BillingController {
     private final SubscriptionService subscriptionService;
     private final PaymentProcessorService stripePaymentProcessor;
 
-    @Value("${stripe.webhook.secret-key}")
+    @Value("${stripe.webhook.secret}")
     private String stripeWebhookSecretKey;
 
     @GetMapping("/me/subscription")

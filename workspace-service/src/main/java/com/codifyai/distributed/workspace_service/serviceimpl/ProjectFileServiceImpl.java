@@ -1,9 +1,9 @@
 package com.codifyai.distributed.workspace_service.serviceimpl;
 
+import com.codifyai.distributed.common_lib.dto.FileNode;
+import com.codifyai.distributed.common_lib.dto.FileTreeDto;
 import com.codifyai.distributed.common_lib.error.ResourceNotFoundException;
 import com.codifyai.distributed.workspace_service.dto.project.FileContentResponse;
-import com.codifyai.distributed.workspace_service.dto.project.FileNode;
-import com.codifyai.distributed.workspace_service.dto.project.FileTreeResponse;
 import com.codifyai.distributed.workspace_service.entity.Project;
 import com.codifyai.distributed.workspace_service.entity.ProjectFile;
 import com.codifyai.distributed.workspace_service.mapper.ProjectFileMapper;
@@ -41,14 +41,14 @@ public class ProjectFileServiceImpl implements ProjectFileService {
     private static final String BUCKET_NAME = "codify-ai";
 
     @Override
-    public FileTreeResponse getFileTree(Long projectId) {
+    public FileTreeDto getFileTree(Long projectId) {
         List<ProjectFile> projectFiles = projectFileRepository.findByProjectId(projectId);
         List<FileNode> projectFileNodes = projectFileMapper.toListOfFileNode(projectFiles);
-        return new FileTreeResponse(projectFileNodes);
+        return new FileTreeDto(projectFileNodes);
     }
 
     @Override
-    public FileContentResponse getFileContent(Long projectId, String path) {
+    public String getFileContent(Long projectId, String path) {
         String objectName = projectId + "/" + path;
         try (
                 InputStream is = minioClient.getObject(
@@ -58,7 +58,7 @@ public class ProjectFileServiceImpl implements ProjectFileService {
                                 .build())) {
 
             String content = new String(is.readAllBytes(), StandardCharsets.UTF_8);
-            return new FileContentResponse(path, content);
+            return new String(is.readAllBytes(), StandardCharsets.UTF_8);
         } catch (Exception e) {
             log.error("Failed to read file: {}/{}", projectId, path, e);
             throw new RuntimeException("Failed to read file content", e);

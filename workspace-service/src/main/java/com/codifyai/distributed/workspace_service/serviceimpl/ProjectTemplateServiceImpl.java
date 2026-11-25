@@ -22,7 +22,7 @@ import java.util.List;
 public class ProjectTemplateServiceImpl implements ProjectTemplateService {
 
     private static final String TEMPLATE_BUCKET = "starter-project";
-    private static final String TARGET_BUCKET = "codify-ai";
+    private static final String TARGET_BUCKET = "codify-ai-bucket";
     private static final String TEMPLATE_NAME = "vite_react_shadcn_ts";
     private final MinioClient minioClient;
     private final ProjectFileRepository projectFileRepository;

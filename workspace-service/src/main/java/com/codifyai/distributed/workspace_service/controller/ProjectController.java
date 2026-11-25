@@ -1,6 +1,7 @@
 package com.codifyai.distributed.workspace_service.controller;
 
 import com.codifyai.distributed.workspace_service.dto.project.ProjectRequest;
+import com.codifyai.distributed.workspace_service.service.DeploymentService;
 import com.codifyai.distributed.workspace_service.service.ProjectService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -10,12 +11,12 @@ import org.springframework.web.bind.annotation.*;
 
 
 @RestController
-@RequestMapping("/api/projects")
+@RequestMapping("/projects")
 @RequiredArgsConstructor
 public class ProjectController {
 
     private final ProjectService projectService;
-//    private final DeploymentService deploymentService;
+    private final DeploymentService deploymentService;
 
     @GetMapping
     public ResponseEntity<?> getMyProjects() {
@@ -43,9 +44,9 @@ public class ProjectController {
         return ResponseEntity.noContent().build();
     }
 
-//    @PostMapping("/{id}/deploy")
-//    public ResponseEntity<?> deployProject(@PathVariable Long id) {
-//        return ResponseEntity.ok(deploymentService.deploy(id));
-//    }
+    @PostMapping("/{id}/deploy")
+    public ResponseEntity<?> deployProject(@PathVariable Long id) {
+        return ResponseEntity.ok(deploymentService.deploy(id));
+    }
 
 }
