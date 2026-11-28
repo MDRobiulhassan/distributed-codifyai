@@ -1,7 +1,9 @@
 package com.codifyai.distributed.intelligence_service.serviceimpl;
 
+import com.codifyai.distributed.common_lib.enums.ChatEventStatus;
 import com.codifyai.distributed.common_lib.enums.ChatEventType;
 import com.codifyai.distributed.common_lib.enums.MessageRole;
+import com.codifyai.distributed.common_lib.event.FileStoreRequestEvent;
 import com.codifyai.distributed.common_lib.security.AuthUtil;
 import com.codifyai.distributed.intelligence_service.client.WorkspaceClient;
 import com.codifyai.distributed.intelligence_service.dto.chat.StreamResponse;
@@ -22,6 +24,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.metadata.Usage;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
@@ -30,6 +33,7 @@ import reactor.core.scheduler.Schedulers;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Pattern;
 
@@ -49,10 +53,11 @@ public class AiGenerationServiceImpl implements AiGenerationService {
     private final ChatEventRepository chatEventRepository;
     private final UsageService usageService;
     private final WorkspaceClient workspaceClient;
+    private final KafkaTemplate<String, Object> kafkaTemplate;
 
     @Override
     @PreAuthorize("@security.canEditProject(#projectId)")
-    public Flux<StreamResponse> streamResponse(String userMessage, Long projectId,String authorization) {
+    public Flux<StreamResponse> streamResponse(String userMessage, Long projectId, String authorization) {
 //        usageService.checkDailyTokensUsage();
 
         Long userId = authUtil.getCurrentUserId();
@@ -100,7 +105,7 @@ public class AiGenerationServiceImpl implements AiGenerationService {
                         .schedule(() ->
                                 {
                                     long duration = (endTime.get() - startTime.get()) / 1000;
-                                    finaliseChats(userMessage, chatSession, fullResponseBuffer.toString(), duration, usageRef.get());
+                                    finaliseChats(userMessage, chatSession, fullResponseBuffer.toString(), duration, usageRef.get(), userId);
                                 }
                         ))
                 .doOnError(error ->
@@ -117,7 +122,7 @@ public class AiGenerationServiceImpl implements AiGenerationService {
                 ));
     }
 
-    private void finaliseChats(String userMessage, ChatSession chatSession, String fullText, Long duration, Usage usage) {
+    private void finaliseChats(String userMessage, ChatSession chatSession, String fullText, Long duration, Usage usage, Long userId) {
         Long projectId = chatSession.getId().getProjectId();
 
         if (usage != null) {
@@ -146,6 +151,7 @@ public class AiGenerationServiceImpl implements AiGenerationService {
         List<ChatEvent> chatEventList = llmResponseParser.parseChatEvents(fullText, assistantChatMessage);
         chatEventList.add(0, ChatEvent.builder()
                 .type(ChatEventType.THOUGHT)
+                .status(ChatEventStatus.CONFIRMED)
                 .chatMessage(assistantChatMessage)
                 .content("Thought for " + duration + "s")
                 .sequenceOrder(0)
@@ -154,10 +160,18 @@ public class AiGenerationServiceImpl implements AiGenerationService {
         chatEventList.stream()
                 .filter(e -> e.getType() == ChatEventType.FILE_EDIT)
                 .forEach(e -> {
-//                    projectFileService.saveFile(projectId, e.getFilePath(), e.getContent());
+                    String sagaId = UUID.randomUUID().toString();
+                    e.setSagaId(sagaId);
+                    FileStoreRequestEvent fileStoreRequestEvent = new FileStoreRequestEvent(
+                            projectId,
+                            sagaId,
+                            e.getFilePath(),
+                            e.getContent(),
+                            userId
+                    );
+                    kafkaTemplate.send("file-storage-request-event", "project-" + projectId, fileStoreRequestEvent);
                 });
         chatEventRepository.saveAll(chatEventList);
-
     }
 
     private ChatSession createChatSessionIfNotExists(Long projectId, Long userId) {

@@ -65,9 +65,22 @@ public class CodeGenerationTools {
 
         log.info("Writing file: {}", cleanPath);
 
-//        wor.saveFile(projectId, cleanPath, content);
+//        workspaceClient.saveFile(projectId, cleanPath, content);
 
         return "File written successfully: " + cleanPath;
+    }
+
+    @Tool(
+            name = "complete",
+            description = "Call this once when all file changes are finished.",
+            returnDirect = true
+    )
+    public String complete(
+            @ToolParam(description = "Short summary of what was done")
+            String summary
+    ) {
+        log.info("Generation complete for project {}: {}", projectId, summary);
+        return summary;
     }
 
     private String cleanPath(String path) {

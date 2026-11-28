@@ -1,5 +1,6 @@
 package com.codifyai.distributed.intelligence_service.llm;
 
+import com.codifyai.distributed.common_lib.enums.ChatEventStatus;
 import com.codifyai.distributed.common_lib.enums.ChatEventType;
 import com.codifyai.distributed.intelligence_service.entity.ChatEvent;
 import com.codifyai.distributed.intelligence_service.entity.ChatMessage;
@@ -40,6 +41,7 @@ public class LLMResponseParser {
             Map<String, String> attrMap = extractAttributes(attributes);
 
             ChatEvent.ChatEventBuilder builder = ChatEvent.builder()
+                    .status(ChatEventStatus.CONFIRMED)
                     .chatMessage(parentMessage)
                     .content(content)
                     .sequenceOrder(orderCounter++);
@@ -48,13 +50,16 @@ public class LLMResponseParser {
                 case "message" -> builder.type(ChatEventType.MESSAGE);
                 case "file" -> {
                     builder.type(ChatEventType.FILE_EDIT);
+                    builder.status(ChatEventStatus.PENDING);
                     builder.filePath(attrMap.get("path"));
                 }
                 case "tool" -> {
                     builder.type(ChatEventType.TOOL_LOG);
                     builder.metaData(attrMap.get("args"));
                 }
-                default -> { continue; }
+                default -> {
+                    continue;
+                }
             }
 
             events.add(builder.build());
