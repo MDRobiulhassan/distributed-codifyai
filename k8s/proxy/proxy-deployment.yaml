@@ -1,0 +1,49 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: codify-me-proxy
+  namespace: codify-core
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: codify-me-proxy
+  template:
+    metadata:
+      labels:
+        app: codify-me-proxy
+    spec:
+      containers:
+        - name: codify-me-proxy
+          image: robiulhassan07/codifyai-config-service
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "250m"
+              memory: "512Mi"
+          envFrom:
+            - configMapRef:
+                name: codify-shared-config
+          env:
+            - name: REDIS_URL
+              value: "redis://redis-0.redis.codify-core.svc.cluster.local:6379" 
+            - name: PORT
+              value: "80"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: codify-me-proxy
+  namespace: codify-core
+spec:
+  selector:
+    app: codify-me-proxy
+  ports:
+    - port: 80
+      targetPort: 80
