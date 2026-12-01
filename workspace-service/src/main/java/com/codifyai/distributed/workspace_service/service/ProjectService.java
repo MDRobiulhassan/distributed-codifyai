@@ -2,9 +2,9 @@ package com.codifyai.distributed.workspace_service.service;
 
 
 import com.codifyai.distributed.common_lib.enums.ProjectPermission;
-import com.codifyai.distributed.workspace_service.dto.project.ProjectRequest;
-import com.codifyai.distributed.workspace_service.dto.project.ProjectResponse;
-import com.codifyai.distributed.workspace_service.dto.project.ProjectSummaryResponse;
+import com.codifyai.distributed.workspace_service.dto.request.project.ProjectRequest;
+import com.codifyai.distributed.workspace_service.dto.response.project.ProjectResponse;
+import com.codifyai.distributed.workspace_service.dto.response.project.ProjectSummaryResponse;
 
 import java.util.List;
 

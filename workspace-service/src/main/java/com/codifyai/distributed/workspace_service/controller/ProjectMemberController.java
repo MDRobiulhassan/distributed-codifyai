@@ -1,7 +1,7 @@
 package com.codifyai.distributed.workspace_service.controller;
 
-import com.codifyai.distributed.workspace_service.dto.member.InviteMemberRequest;
-import com.codifyai.distributed.workspace_service.dto.member.UpdateMemberRoleRequest;
+import com.codifyai.distributed.workspace_service.dto.request.member.InviteMemberRequest;
+import com.codifyai.distributed.workspace_service.dto.request.member.UpdateMemberRoleRequest;
 import com.codifyai.distributed.workspace_service.service.ProjectMemberService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

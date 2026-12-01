@@ -1,4 +1,4 @@
-package com.codifyai.distributed.account_service.dto.subscription;
+package com.codifyai.distributed.account_service.dto.response.subscription;
 
 import com.codifyai.distributed.common_lib.dto.PlanDto;
 

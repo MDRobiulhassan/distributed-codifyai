@@ -1,6 +1,6 @@
 package com.codifyai.distributed.workspace_service.controller;
 
-import com.codifyai.distributed.workspace_service.dto.project.ProjectRequest;
+import com.codifyai.distributed.workspace_service.dto.request.project.ProjectRequest;
 import com.codifyai.distributed.workspace_service.service.DeploymentService;
 import com.codifyai.distributed.workspace_service.service.ProjectService;
 import jakarta.validation.Valid;

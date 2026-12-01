@@ -1,9 +1,8 @@
 package com.codifyai.distributed.workspace_service.service;
 
-
-import com.codifyai.distributed.workspace_service.dto.member.InviteMemberRequest;
-import com.codifyai.distributed.workspace_service.dto.member.MemberResponse;
-import com.codifyai.distributed.workspace_service.dto.member.UpdateMemberRoleRequest;
+import com.codifyai.distributed.workspace_service.dto.request.member.InviteMemberRequest;
+import com.codifyai.distributed.workspace_service.dto.request.member.UpdateMemberRoleRequest;
+import com.codifyai.distributed.workspace_service.dto.response.member.MemberResponse;
 
 import java.util.List;
 

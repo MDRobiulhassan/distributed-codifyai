@@ -3,7 +3,6 @@ package com.codifyai.distributed.workspace_service.serviceimpl;
 import com.codifyai.distributed.common_lib.dto.FileNode;
 import com.codifyai.distributed.common_lib.dto.FileTreeDto;
 import com.codifyai.distributed.common_lib.error.ResourceNotFoundException;
-import com.codifyai.distributed.workspace_service.dto.project.FileContentResponse;
 import com.codifyai.distributed.workspace_service.entity.Project;
 import com.codifyai.distributed.workspace_service.entity.ProjectFile;
 import com.codifyai.distributed.workspace_service.mapper.ProjectFileMapper;

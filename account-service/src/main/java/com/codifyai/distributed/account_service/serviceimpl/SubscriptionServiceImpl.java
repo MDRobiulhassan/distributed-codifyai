@@ -1,6 +1,6 @@
 package com.codifyai.distributed.account_service.serviceimpl;
 
-import com.codifyai.distributed.account_service.dto.subscription.SubscriptionResponse;
+import com.codifyai.distributed.account_service.dto.response.subscription.SubscriptionResponse;
 import com.codifyai.distributed.account_service.entity.Plan;
 import com.codifyai.distributed.account_service.entity.Subscription;
 import com.codifyai.distributed.account_service.entity.User;
@@ -19,7 +19,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
-import java.util.List;
 import java.util.Set;
 
 @Service
@@ -33,11 +32,6 @@ public class SubscriptionServiceImpl implements SubscriptionService {
     private final UserRepository userRepository;
     private final PlanRepository planRepository;
     private final Integer FREE_TIER_PROJECT_ALLOWED = 5;
-
-//    @Override
-//    public List<PlanResponse> getAllActivePlans() {
-//        return List.of();
-//    }
 
     @Override
     public SubscriptionResponse getMySubscription() {

@@ -1,8 +1,8 @@
 package com.codifyai.distributed.account_service.serviceimpl;
 
-import com.codifyai.distributed.account_service.dto.auth.AuthResponse;
-import com.codifyai.distributed.account_service.dto.auth.LoginRequest;
-import com.codifyai.distributed.account_service.dto.auth.SignupRequest;
+import com.codifyai.distributed.account_service.dto.request.auth.LoginRequest;
+import com.codifyai.distributed.account_service.dto.request.auth.SignupRequest;
+import com.codifyai.distributed.account_service.dto.response.auth.AuthResponse;
 import com.codifyai.distributed.account_service.entity.User;
 import com.codifyai.distributed.account_service.mapper.UserMapper;
 import com.codifyai.distributed.account_service.repository.UserRepository;

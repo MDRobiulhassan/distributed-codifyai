@@ -1,7 +1,7 @@
 package com.codifyai.distributed.account_service.mapper;
 
-import com.codifyai.distributed.account_service.dto.auth.SignupRequest;
-import com.codifyai.distributed.account_service.dto.auth.UserProfileResponse;
+import com.codifyai.distributed.account_service.dto.request.auth.SignupRequest;
+import com.codifyai.distributed.account_service.dto.response.auth.UserProfileResponse;
 import com.codifyai.distributed.account_service.entity.User;
 import com.codifyai.distributed.common_lib.dto.UserDto;
 import com.codifyai.distributed.common_lib.security.JwtUserPrinciple;

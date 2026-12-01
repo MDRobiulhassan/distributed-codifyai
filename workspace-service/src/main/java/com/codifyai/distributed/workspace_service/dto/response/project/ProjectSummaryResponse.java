@@ -1,4 +1,4 @@
-package com.codifyai.distributed.workspace_service.dto.project;
+package com.codifyai.distributed.workspace_service.dto.response.project;
 
 
 import com.codifyai.distributed.common_lib.enums.ProjectRole;

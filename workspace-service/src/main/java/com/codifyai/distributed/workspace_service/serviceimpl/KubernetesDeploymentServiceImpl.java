@@ -1,6 +1,6 @@
 package com.codifyai.distributed.workspace_service.serviceimpl;
 
-import com.codifyai.distributed.workspace_service.dto.deploy.DeployResponse;
+import com.codifyai.distributed.workspace_service.dto.response.deploy.DeployResponse;
 import com.codifyai.distributed.workspace_service.service.DeploymentService;
 import io.fabric8.kubernetes.api.model.Pod;
 import io.fabric8.kubernetes.client.KubernetesClient;
@@ -20,20 +20,18 @@ import java.util.concurrent.TimeUnit;
 @Slf4j
 public class KubernetesDeploymentServiceImpl implements DeploymentService {
 
+    private static final String POOL_LABEL = "status";
+    private static final String PROJECT_LABEL = "project-id";
+    private static final String IDLE = "idle";
+    private static final String BUSY = "busy";
     private final KubernetesClient client;
     private final StringRedisTemplate redisTemplate;
-
     @Value("${app.preview.namespace}")
     private String namespace;
     @Value("${app.preview.domain}")
     private String baseDomain;
     @Value("${app.preview.proxy-port}")
     private String proxyPort;
-
-    private static final String POOL_LABEL = "status";
-    private static final String PROJECT_LABEL = "project-id";
-    private static final String IDLE = "idle";
-    private static final String BUSY = "busy";
 
     public DeployResponse deploy(Long projectId) {
         String domain = "project-" + projectId + "." + baseDomain;

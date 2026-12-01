@@ -1,6 +1,6 @@
 package com.codifyai.distributed.account_service.controller;
 
-import com.codifyai.distributed.account_service.dto.subscription.CheckoutRequest;
+import com.codifyai.distributed.account_service.dto.request.subscription.CheckoutRequest;
 import com.codifyai.distributed.account_service.service.PaymentProcessorService;
 import com.codifyai.distributed.account_service.service.SubscriptionService;
 import com.stripe.exception.SignatureVerificationException;

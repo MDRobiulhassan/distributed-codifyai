@@ -1,8 +1,8 @@
 package com.codifyai.distributed.account_service.serviceimpl;
 
-import com.codifyai.distributed.account_service.dto.subscription.CheckoutRequest;
-import com.codifyai.distributed.account_service.dto.subscription.CheckoutResponse;
-import com.codifyai.distributed.account_service.dto.subscription.PortalResponse;
+import com.codifyai.distributed.account_service.dto.request.subscription.CheckoutRequest;
+import com.codifyai.distributed.account_service.dto.response.subscription.CheckoutResponse;
+import com.codifyai.distributed.account_service.dto.response.subscription.PortalResponse;
 import com.codifyai.distributed.account_service.entity.Plan;
 import com.codifyai.distributed.account_service.entity.User;
 import com.codifyai.distributed.account_service.repository.PlanRepository;

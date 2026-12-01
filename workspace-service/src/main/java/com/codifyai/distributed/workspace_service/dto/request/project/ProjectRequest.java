@@ -1,4 +1,4 @@
-package com.codifyai.distributed.workspace_service.dto.project;
+package com.codifyai.distributed.workspace_service.dto.request.project;
 
 import jakarta.validation.constraints.NotBlank;
 
